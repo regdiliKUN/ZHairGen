@@ -24,7 +24,7 @@ A ZBrush 2022 / 2025 plugin that grows editable hair strands from a mask. Edit t
 
 需要 Windows。
 
-1. **计算程序**：从 [Releases](../../releases) 下载 `ZHairGenEngine.zip`，解压到仓库根目录的 `dist\ZHairGenEngine\`；
+1. **计算程序**：从 [Releases](../../releases) 下载 `ZHairGenEngine.zip`，解压到仓库的 `dist` 文件夹（得到 `dist\ZHairGenEngine\ZHairGenEngine.exe`）；
    或者自己打包：装好 Python 3 + numpy + scipy + pyinstaller，运行 `build_engine.bat`。
 2. 运行 `install.bat`，选语言（1 中文 / 2 English）。计算程序会装到 `C:\ZHairGen`，插件放进 ZBrush 的 `ZStartup\ZPlugs64`。
    ZBrush 不在默认位置时：`install.bat zh "D:\你的\ZBrush 2025" 2025`。
