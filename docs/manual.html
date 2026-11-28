@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头发生成 ZHairGen 使用说明</title>
+<style>
+:root{--bg:#f7f6f3;--fg:#222;--mut:#666;--acc:#8a5a2b;--card:#fff;--line:#e3e0da}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#e8e6e1;--mut:#a29e96;--acc:#e0a96d;--card:#262522;--line:#3a3833}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:.2em 0}h3{font-size:16px;margin-top:1.4em}h2{font-size:19px;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sub{color:var(--mut)}code,kbd{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{white-space:nowrap}.tip{background:var(--card);border-left:4px solid var(--acc);padding:8px 12px;margin:12px 0}
+ol li,ul li{margin:4px 0}
+</style>
+</head>
+<body><main>
+<h1>头发生成（ZHairGen）</h1>
+<p class="sub">ZBrush 2022 / 2025 插件：在头皮上画遮罩，一键长出一片发束；之后可以随便手动调整，再一键更新粗细、截面和段数，形状不会丢。</p>
+
+<h2>一、安装</h2>
+<ol>
+<li>运行插件文件夹里的 <code>install.bat</code>，选 1（中文）。它会把计算程序放到 <code>C:\ZHairGen</code>，并把插件放进两个版本 ZBrush 的 <code>ZStartup\ZPlugs64</code>。</li>
+<li>打开 ZBrush，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>（ZScript → 加载），选 <code>ZStartup\ZPlugs64\ZHairGen.txt</code>，加载一次就行，以后每次启动都会自动出现。</li>
+<li>面板位置：<b>Z插件 → 头发生成</b>。</li>
+</ol>
+
+<h2>二、基本流程</h2>
+<ol>
+<li>选中头部（或单独的头皮）子工具，进入编辑模式。</li>
+<li>按住 <kbd>Ctrl</kbd> 在要长头发的地方画遮罩（发际线以内、刘海区、某一片发区都可以）。<b>遮罩区 = 发根分布区。</b></li>
+<li>调好滑条，点 <b>生成头发</b>。下方会新建一个子工具 <code>ZHair_001</code>，每根发束是一个独立的多边形组，头皮上的遮罩保持不变。</li>
+<li>不满意整体效果：选中这个 ZHair 子工具，改滑条，点 <b>重新生成</b>，会用同一块遮罩重新长一遍，不用再画遮罩。</li>
+<li>满意大体效果后，开始手动调整（见下一节），调完点 <b>更新发束</b> 或 <b>平滑发束</b>。</li>
+</ol>
+<div class="tip">分区做发型：刘海、两侧、后脑各画一次遮罩、各生成一次，会得到多个 ZHair 子工具，每个都能单独调整和更新。</div>
+
+<h2>三、生成后怎么调整</h2>
+<ul>
+<li><b>整束移动或弯曲</b>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd> 点一根发束，只显示它（按多边形组隔离），然后用 Gizmo 的 <b>弯曲曲线（Bend Curve）</b> 变形器调走向，或者直接用 Move / Snake Hook 笔刷拉。</li>
+<li><b>大范围梳理</b>：用 Move 笔刷配大笔刷尺寸，像梳子一样整片拖。</li>
+<li><b>局部加粗或变细</b>：用 Gizmo 缩放某一束，更新时会保留这个比例。</li>
+<li><b>调完以后</b>：
+  <ul>
+  <li><b>更新发束</b>：保留你调好的走向、扭转和局部粗细，按当前「发束形状」「发丝纹理」「网格」三组的设置重新生成网格。把手动拉坏的截面恢复整齐，也是用这个按钮。</li>
+  <li><b>平滑发束</b>：和更新一样，额外把每根发束的走向抹顺，可以多点几次。</li>
+  </ul></li>
+</ul>
+<div class="tip"><b>更新的前提是网格结构没变。</b>只要做过细分、DynaMesh、ZRemesher、删面或合并，就不能再更新了（插件会提示）。所以这些操作要放到最后：打印前再合并、DynaMesh。</div>
+<p><b>读取参数</b>：重启 ZBrush 后滑条会回到默认值。先选中 ZHair 子工具，点 <b>读取参数</b>，把它当时的参数读回滑条，再改想改的那几项，然后更新。</p>
+
+<h2>四、参数说明</h2>
+<p>面板分为几个可以折叠的小组。所有数值都是整数，单位见下表。</p>
+<h3>数量与分布</h3>
+<table>
+<tr><th>发束数</th><td>遮罩区里长几根发束，均匀分布。设成 1 时，发束会长在遮罩中间。</td></tr>
+<tr><th>按遮罩定宽</th><td>打开后，每根发束的宽度自动等于它分到的那块遮罩的宽度，宽度滑条不起作用。<b>少量大发片精修</b>：画一条刘海形状的遮罩，发束数设 1 到 5，打开这个开关，聚拢设 0。</td></tr>
+<tr><th>散开</th><td>起始方向。0 时发束直接往下垂；越大越会先从遮罩区中心往四周散开（类似发旋、分缝），再受重力下垂。</td></tr>
+<tr><th>发散</th><td>发尖彼此分开，越大越蓬松。<b>想要发散效果时，先把「聚拢」调到 0</b>，再调大这个。</td></tr>
+<tr><th>聚拢 / 每簇根数</th><td>把几根发束的发尖往一起收，形成一缕一缕的效果。默认 40，所以默认生成的发束看起来是聚拢的；调到 0 就不聚拢。动漫和手办风格可以调到 60–90。</td></tr>
+<tr><th>随机 / 种子</th><td>长度和走向的随机程度；换一个种子得到另一种分布。</td></tr>
+</table>
+<h3>发束形状</h3>
+<table>
+<tr><th>长度</th><td>子工具最长边的百分比。子工具是整个身体时要调小。</td></tr>
+<tr><th>宽度</th><td>单位是子工具最长边的千分之一，默认 20 即 2%。</td></tr>
+<tr><th>扁平度</th><td>厚度占宽度的百分比。100 为圆管，30 左右是手办常见的扁片。</td></tr>
+<tr><th>发尖</th><td>从多长的一段开始收尖（占长度的百分比）。小 = 只在末端收尖，大 = 整根渐细。</td></tr>
+<tr><th>发根宽 / 最宽处</th><td>控制发束的轮廓。默认发根最宽、往发尖收细。把「最宽处」调到 30 左右、「发根宽」调到 20 左右，就是两头尖、中间宽的<b>柳叶形发片</b>。</td></tr>
+</table>
+<h3>走向</h3>
+<table>
+<tr><th>下垂 / 立起</th><td>下垂是重力；立起为 0 时头发贴着头皮走，大时发根往外支。</td></tr>
+<tr><th>卷曲 / 卷数</th><td>卷曲半径（单位是十分之一个发束宽度）和圈数。有卷曲时会自动加段数。</td></tr>
+<tr><th>重力反向</th><td>如果头发往上飘，打开后重新生成。</td></tr>
+</table>
+<h3>发丝纹理</h3>
+<p>在每根发束的两个宽面上刻出顺着发束走向的沟纹，是真实的几何形状，打印不会丢，也不需要先细分。</p>
+<table>
+<tr><th>粗沟条数 / 粗沟深度</th><td>每个宽面上几条大沟，把一片发束分成几缕。条数为 0 时关闭。</td></tr>
+<tr><th>细沟条数 / 细沟深度</th><td>叠在上面的细发丝沟。条数为 0 时关闭。</td></tr>
+<tr><th>纹理随机</th><td>沟纹的弯曲程度和深浅变化，越大越自然。</td></tr>
+</table>
+<div class="tip">纹理可以先不开，造型调好后再打开纹理参数，点「更新发束」就会刻上去，走向不会变。想去掉纹理就把条数调回 0 再更新。开了纹理以后截面会自动加密，面数会明显增加，发束很多时细沟条数不要开太大。</div>
+<h3>网格</h3>
+<table>
+<tr><th>边数 / 段数</th><td>截面边数和沿长度的分段数。开了纹理时边数会自动加大。</td></tr>
+<tr><th>发片模式</th><td>生成游戏用的单面发片（带 UV、无纹理），不能打印。默认关闭。</td></tr>
+</table>
+
+<h2>五、手办打印提示</h2>
+<ul>
+<li>每根发束都是闭合、无破洞的实体，发根埋进头皮一点，发尖是尖的。</li>
+<li>发束之间会互相穿插。定型以后，可以把 ZHair 子工具和头部一起 DynaMesh 或合并成一个整体再导出 STL。注意这一步之后就不能再「更新」了。</li>
+<li>太细的发尖打印容易断，可以把发尖参数调小，或者把宽度调大。</li>
+</ul>
+
+<h2>六、出问题时</h2>
+<ul>
+<li>提示没有遮罩：遮罩没画，或者整个子工具都被遮罩了。</li>
+<li>提示网格结构变了：见第三节，改用 <b>重新生成</b>。</li>
+<li>计算出错：查看 <code>C:\ZHairGen\log.txt</code>。每次计算的输入输出在 <code>C:\ZHairGen\tmp</code>、<code>out</code>、<code>state</code> 文件夹里。</li>
+<li>改名：插件靠子工具名 <code>ZHair_编号</code> 找到它的数据，<b>请不要给 ZHair 子工具改名</b>。</li>
+</ul>
+</main></body></html>
