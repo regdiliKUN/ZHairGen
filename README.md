@@ -6,6 +6,11 @@ A ZBrush 2022 / 2025 plugin that grows editable hair strands from a mask. Edit t
 
 ![发丝纹理](docs/images/grooves.png)
 
+<!-- GIF 占位 / GIF placeholder：录好后放到 docs/demo.gif，删掉下一行首尾的注释符号即可显示 -->
+<!-- <p align="center"><img src="docs/demo.gif" width="720" alt="demo"></p> -->
+
+> 觉得好用的话，点个 ⭐ Star 支持一下 · If you find it useful, please give it a ⭐ Star!
+
 ## 功能
 
 - **遮罩生成**：遮罩区 = 发根分布区。可以一次长几十上百根，也可以只长 1–5 根大发片（打开「按遮罩定宽」，发束宽度自动铺满遮罩）。
