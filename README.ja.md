@@ -28,23 +28,23 @@ Windows が必要です。
 
 1. **計算プログラム**：[Releases](../../releases) から `ZHairGenEngine.zip` をダウンロードし、リポジトリの `dist` フォルダに解凍します（`dist\ZHairGenEngine\ZHairGenEngine.exe` になります）。
    または自分でビルド：Python 3 + numpy + scipy + pyinstaller を入れて `build_engine.bat` を実行します。
-2. `install.bat` を実行して言語を選びます（1 中国語 / 2 英語。日本語 UI の ZBrush でも英語版を使えます）。計算プログラムは `C:\ZHairGen` に、プラグインは ZBrush の `ZStartup\ZPlugs64` に入ります。
+2. `install.bat` を実行して言語を選びます（**3 = 日本語**。1 = 中国語、2 = 英語。日本語版は v1.1.1 で追加）。計算プログラムは `C:\ZHairGen` に、プラグインは ZBrush の `ZStartup\ZPlugs64` に入ります。
    ZBrush が既定の場所にない場合：`install.bat en "D:\あなたの\ZBrush 2025" 2025`。
-3. ZBrush を開き、`Ctrl+Shift+L` で `ZStartup\ZPlugs64\ZHairGen.txt` を一度読み込みます。以後は起動時に **ZPlugin → ZHairGen** に自動で表示されます。
+3. ZBrush を開き、`Ctrl+Shift+L` で `ZStartup\ZPlugs64\ZHairGen.txt` を一度読み込みます。以後は起動時に **Zプラグイン → 髪生成**（英語版は ZPlugin → ZHairGen）に自動で表示されます。
    プラグインを更新するときは、先に同じフォルダの古い `ZHairGen.zsc` を削除し、ZBrush を再起動してから読み込み直してください。
 
 ## 使い方
 
-1. 頭のサブツールを選び、Ctrl を押しながら髪を生やしたい場所にマスクを描いて **Grow Hair** をクリックすると、新しいサブツール `ZHair_番号` が作られます。
-2. 全体の仕上がりが気に入らなければ、スライダーを変えて **Regrow** をクリック（同じマスクから生やし直します）。
-3. 手で調整したら **Update Strands** / **Smooth Strands** をクリック。ZBrush を再起動したあとは、まず **Load Settings** でパラメータをスライダーに読み戻します。
+1. 頭のサブツールを選び、Ctrl を押しながら髪を生やしたい場所にマスクを描いて **髪を生成**（英語版 Grow Hair）をクリックすると、新しいサブツール `ZHair_番号` が作られます。
+2. 全体の仕上がりが気に入らなければ、スライダーを変えて **再生成** をクリック（同じマスクから生やし直します）。
+3. 手で調整したら **毛束を更新** / **毛束を平滑化** をクリック。ZBrush を再起動したあとは、まず **設定を読込** でパラメータをスライダーに読み戻します。
 4. サブディビジョン、DynaMesh、結合のあとは「更新」できなくなるので、これらの操作は最後にしてください。
 
-詳しくは [docs/manual.html](docs/manual.html)（中国語）を参照してください（プラグインパネルの「Manual」ボタンでも開けます）。
+詳しくは [docs/manual.html](docs/manual.html)（中国語）を参照してください（プラグインパネルの「説明書」ボタンでも開けます）。
 
 ## 構成
 
 - `engine/` 計算プログラム（Python：numpy + scipy）。`hairgen.py` が中核、`hairgen_cli.py` が `job.txt` を読んで `report.txt` を書きます
-- `zscript/generate_plugin.py` ZScript プラグインのソース（中国語 / 英語、2022 / 2025）を `build/` に生成
+- `zscript/generate_plugin.py` ZScript プラグインのソース（中国語 / 英語 / 日本語、2022 / 2025）を `build/` に生成
 - `tests/` エンジンのテスト（`python tests/test_engine.py`、`python tests/test_v11.py`）
 - `HANDOFF.md` 開発メモと ZScript のハマりどころ

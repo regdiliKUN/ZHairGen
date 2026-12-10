@@ -153,6 +153,102 @@ TEXT = {
 }
 
 
+# 日本語: TEXT のキー + LS_/TS_（スライダー・スイッチの名前と説明）+ LG_（グループ名）
+JA = {
+    "L_PAL":   "髪生成",
+    "L_GROW":  "髪を生成",
+    "L_REGROW": "再生成",
+    "L_UPD":   "毛束を更新",
+    "L_SMO":   "毛束を平滑化",
+    "L_LOAD":  "設定を読込",
+    "L_HELP":  "説明書",
+    "T_GROW":  "頭皮の髪を生やしたい所にマスクを描いてから押します。新しいサブツール ZHair_番号 ができます。",
+    "T_REGROW": "ZHair サブツールを選択：同じマスクと現在のスライダーで生成し直します（手作業の変更は消えます）。",
+    "T_UPD":   "形を変えた ZHair サブツールを選択：調整した流れを残し、「形状」「毛筋」「メッシュ」の設定を適用します。",
+    "T_SMO":   "更新と同じで、さらに各毛束の流れを滑らかにします。",
+    "T_LOAD":  "選んだ ZHair サブツールで使った設定をスライダーに戻します。",
+    "T_HELP":  "説明書を開きます。",
+    "M_OK":    "OK",
+    "M_EDIT":  "先に Edit モード（T）にして、ポリメッシュを選んでください。",
+    "M_MISS":  "次の ZBrush ボタンが見つかりません：",
+    "M_NOMASK": "使えるマスクがありません。Ctrl を押しながら髪を生やす所だけにマスクを描いてください（全体は不可）。",
+    "M_NOTHAIR": "先に「髪を生成」で作ったサブツール（名前 ZHair_番号）を選んでください。",
+    "M_NOSTATE": "C:/ZHairGen/state にこの髪のデータがありません。もう一度「髪を生成」してください。",
+    "M_TOPO":  "毛束メッシュの構造が変わりました（サブディビジョン、DynaMesh、リトポ、面削除）。レベルを削除するか「再生成」を使ってください。",
+    "M_SDIV":  "この髪サブツールにはサブディビジョンレベルがあります。先に削除してください（Geometry → Del Higher / Del Lower）。",
+    "M_NOENG": "計算プログラムが見つかりません。ZHairGen の install.bat を再実行してください。",
+    "M_TIME":  "計算プログラムが応答しません。C:/ZHairGen/log.txt を見てください。",
+    "M_CRASH": "計算でエラーが出ました。C:/ZHairGen/log.txt を見てください。",
+    "M_IMPF":  "インポートに失敗しました。結果ファイルは C:/ZHairGen/out にあります。",
+    "M_WORK":  "髪生成：毛束を計算中…",
+    "M_DONE1": "完了：",
+    "M_DONE2": " 本の毛束。Move ブラシやポリグループごとの Gizmo Bend Curve で自由に調整し、「毛束を更新」を押します。",
+    "M_UPDONE": "毛束を更新しました。",
+    "M_LOADED": "設定をスライダーに戻しました。",
+    # groups
+    "LG_dist":   "数と配置",
+    "LG_shape":  "毛束の形状",
+    "LG_flow":   "流れ",
+    "LG_detail": "毛筋",
+    "LG_mesh":   "メッシュ",
+    # sliders / switches
+    "LS_count": "毛束数",
+    "TS_count": "マスク内に生やす毛束の本数。1〜5 にして「マスク幅」をオンにすると、少数の大きな毛束を手で仕上げられます。",
+    "LS_fitw": "マスク幅",
+    "TS_fitw": "各毛束の幅を、割り当てられたマスクの幅に自動で合わせます（幅スライダーは無視）。",
+    "LS_spread": "広がり",
+    "TS_spread": "出だしの向き：0 = 真下に垂れる、100 = マスク中心から外へ広がる（つむじ・分け目風）。",
+    "LS_fan": "毛先散り",
+    "TS_fan": "毛先同士を離します。大きいほどふんわり。散らしたい時は「束ね」を 0 に。",
+    "LS_clump": "束ね",
+    "TS_clump": "房ごとに毛先を寄せます。0 = 束ねない。",
+    "LS_clumpsize": "房の本数",
+    "TS_clumpsize": "1 房に含まれる毛束の本数。",
+    "LS_random": "ランダム",
+    "TS_random": "長さと向きのばらつき。",
+    "LS_seed": "シード",
+    "TS_seed": "数を変えると別のランダム配置になります。",
+    "LS_length": "長さ",
+    "TS_length": "毛束の長さ。サブツールの最長辺に対する割合（%）。",
+    "LS_width": "幅",
+    "TS_width": "毛束の幅。単位はサブツール最長辺の 1/1000（20 = 2%）。",
+    "LS_flat": "平たさ",
+    "TS_flat": "厚さ / 幅（%）。100 = 丸い管、小さいほど平たいリボン。",
+    "LS_tip": "毛先",
+    "TS_tip": "長さの何 % を毛先として細くするか。",
+    "LS_rootw": "根元の幅",
+    "TS_rootw": "最も太い所に対する根元の幅（%）。小さくすると両端が細い柳葉形（「最大幅位置」> 0 が必要）。",
+    "LS_peak": "最大幅位置",
+    "TS_peak": "毛束が最も太くなる位置。根元からの長さの割合（%）。",
+    "LS_droop": "重力",
+    "TS_droop": "毛束が下に垂れる強さ。",
+    "LS_lift": "立ち上がり",
+    "TS_lift": "0 = 頭皮に沿う、100 = 垂直に立つ。",
+    "LS_curl": "カール",
+    "TS_curl": "カール半径。単位は毛束幅の 1/10。0 = ストレート。",
+    "LS_curlfreq": "巻き数",
+    "TS_curlfreq": "1 本の毛束が何回巻くか。",
+    "LS_gflip": "重力反転",
+    "TS_gflip": "髪が上に流れる時はオンにします。",
+    "LS_g1n": "太溝の数",
+    "TS_g1n": "各毛束の広い面ごとの太い溝の本数。0 = オフ。",
+    "LS_g1d": "太溝の深さ",
+    "TS_g1d": "太い溝の深さ。",
+    "LS_g2n": "細溝の数",
+    "TS_g2n": "広い面ごとの細い溝の本数。0 = オフ。",
+    "LS_g2d": "細溝の深さ",
+    "TS_g2d": "細い溝の深さ。",
+    "LS_grand": "毛筋ランダム",
+    "TS_grand": "溝の曲がりと深さのばらつき。",
+    "LS_sides": "辺数",
+    "TS_sides": "毛束断面の頂点数（毛筋をオンにすると自動で増えます）。",
+    "LS_segments": "分割数",
+    "TS_segments": "毛束の長さ方向の分割数。多いほど曲がりが滑らか。",
+    "LS_card": "ヘアカード",
+    "TS_card": "印刷用の閉じたソリッドではなく、ゲーム用の片面ヘアカード（毛筋なし）を作ります。",
+}
+
+
 def strmerge_chain(var, text):
     """Chinese text -> lines [VarSet,var,[StrMerge,...]] with <= 10 args per StrMerge."""
     bs = list(text.encode("utf-8"))
@@ -175,6 +271,10 @@ def strmerge_chain(var, text):
 
 
 def set_text(var, en, zh, lang):
+    if lang == "ja":
+        zh = JA[var]
+        if zh.isascii():
+            return ['[VarSet,%s,"%s"]' % (var, zh)]
     if lang == "en":
         en.encode("ascii")
         assert '"' not in en and len(en) < 250, var
@@ -619,7 +719,7 @@ BODY = r'''
 
 
 def main():
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for ver in ("2025", "2022"):
             d = os.path.join(ROOT, "build", lang, ver)
             os.makedirs(d, exist_ok=True)

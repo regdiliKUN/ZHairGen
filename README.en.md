@@ -28,7 +28,7 @@ Windows is required.
 
 1. **Calculation program**: download `ZHairGenEngine.zip` from [Releases](../../releases) and unzip it into the repository's `dist` folder (giving `dist\ZHairGenEngine\ZHairGenEngine.exe`);
    or build it yourself: install Python 3 + numpy + scipy + pyinstaller and run `build_engine.bat`.
-2. Run `install.bat` and pick a language (1 Chinese / 2 English). The calculation program is installed to `C:\ZHairGen` and the plugin goes into ZBrush's `ZStartup\ZPlugs64`.
+2. Run `install.bat` and pick a language (1 Chinese / 2 English / 3 Japanese; the Japanese build was added in v1.1.1). The calculation program is installed to `C:\ZHairGen` and the plugin goes into ZBrush's `ZStartup\ZPlugs64`.
    If ZBrush is not in the default location: `install.bat en "D:\your\ZBrush 2025" 2025`.
 3. Open ZBrush, press `Ctrl+Shift+L` and load `ZStartup\ZPlugs64\ZHairGen.txt` once. From then on it appears automatically under **ZPlugin → ZHairGen**.
    When updating the plugin, first delete the old `ZHairGen.zsc` in the same folder, restart ZBrush and load it again.
@@ -45,6 +45,6 @@ See [docs/manual.html](docs/manual.html) (Chinese) for details (the "Manual" but
 ## Layout
 
 - `engine/` calculation program (Python: numpy + scipy); `hairgen.py` is the core, `hairgen_cli.py` reads `job.txt` and writes `report.txt`
-- `zscript/generate_plugin.py` generates the ZScript plugin source (Chinese / English, 2022 / 2025) into `build/`
+- `zscript/generate_plugin.py` generates the ZScript plugin source (Chinese / English / Japanese, 2022 / 2025) into `build/`
 - `tests/` engine tests (`python tests/test_engine.py`, `python tests/test_v11.py`)
 - `HANDOFF.md` development notes and ZScript pitfalls
