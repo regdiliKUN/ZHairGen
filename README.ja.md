@@ -26,7 +26,7 @@ ZBrush 2022 / 2025 用プラグイン：頭皮にマスクを描き、ワンク�
 
 Windows が必要です。
 
-1. **計算プログラム**：[Releases](../../releases) から `ZHairGenEngine.zip` をダウンロードし、リポジトリの `dist` フォルダに解凍します（`dist\ZHairGenEngine\ZHairGenEngine.exe` になります）。
+1. **計算プログラム**：[ZHairGenEngine.zip](https://github.com/regdiliKUN/ZHairGen/releases/download/v1.1.0/ZHairGenEngine.zip)（v1.1.0 から変更なし、全バージョン共通）をダウンロードし、リポジトリの `dist` フォルダに解凍します（`dist\ZHairGenEngine\ZHairGenEngine.exe` になります）。
    または自分でビルド：Python 3 + numpy + scipy + pyinstaller を入れて `build_engine.bat` を実行します。
 2. `install.bat` を実行して言語を選びます（**3 = 日本語**。1 = 中国語、2 = 英語。日本語版は v1.1.1 で追加）。計算プログラムは `C:\ZHairGen` に、プラグインは ZBrush の `ZStartup\ZPlugs64` に入ります。
    ZBrush が既定の場所にない場合：`install.bat en "D:\あなたの\ZBrush 2025" 2025`。

@@ -26,7 +26,7 @@ A ZBrush 2022 / 2025 plugin: paint a mask on the scalp and grow hair strands in 
 
 Windows is required.
 
-1. **Calculation program**: download `ZHairGenEngine.zip` from [Releases](../../releases) and unzip it into the repository's `dist` folder (giving `dist\ZHairGenEngine\ZHairGenEngine.exe`);
+1. **Calculation program**: download [ZHairGenEngine.zip](https://github.com/regdiliKUN/ZHairGen/releases/download/v1.1.0/ZHairGenEngine.zip) (unchanged since v1.1.0, used by every version) and unzip it into the repository's `dist` folder (giving `dist\ZHairGenEngine\ZHairGenEngine.exe`);
    or build it yourself: install Python 3 + numpy + scipy + pyinstaller and run `build_engine.bat`.
 2. Run `install.bat` and pick a language (1 Chinese / 2 English / 3 Japanese; the Japanese build was added in v1.1.1). The calculation program is installed to `C:\ZHairGen` and the plugin goes into ZBrush's `ZStartup\ZPlugs64`.
    If ZBrush is not in the default location: `install.bat en "D:\your\ZBrush 2025" 2025`.
